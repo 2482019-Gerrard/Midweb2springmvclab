@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title}">Categories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-red-50 min-h-screen flex items-center justify-center">
+
+<div class="container mx-auto px-6 py-12 max-w-2xl">
+
+    <div class="bg-white shadow-2xl rounded-2xl p-8 border-t-8 border-red-900">
+
+        <!-- Title -->
+        <h2 class="text-3xl font-bold text-red-900 mb-4"
+            th:text="${title}">
+        </h2>
+
+        <hr class="mb-6 border-red-200">
+
+        <!-- Category List -->
+        <ul class="space-y-3">
+
+            <li th:each="entry : ${categories}"
+                class="flex justify-between items-center bg-red-50 hover:bg-red-100 transition p-4 rounded-xl shadow-sm">
+
+                <a th:href="@{'/products/category/' + ${entry.key}}"
+                   th:text="${entry.key}"
+                   class="text-red-900 font-semibold hover:underline">
+                </a>
+
+                <span th:text="${entry.value}"
+                      class="bg-red-900 text-white text-sm px-3 py-1 rounded-full">
+                </span>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+</html>

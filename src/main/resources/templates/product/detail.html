@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Detail Produk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-red-50 min-h-screen flex flex-col">
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="flex-grow container mx-auto px-6 py-10">
+
+    <!-- Produk ditemukan -->
+    <div th:if="${product != null}">
+
+        <!-- Breadcrumb -->
+        <nav class="text-sm text-gray-600 mb-6">
+            <ol class="flex space-x-2">
+                <li>
+                    <a th:href="@{/}" class="hover:text-red-900">Home</a>
+                </li>
+                <li>/</li>
+                <li>
+                    <a th:href="@{/products}" class="hover:text-red-900">Produk</a>
+                </li>
+                <li>/</li>
+                <li class="text-red-900 font-semibold"
+                    th:text="${product.name}">
+                    Nama
+                </li>
+            </ol>
+        </nav>
+
+        <!-- Judul -->
+        <h1 class="text-4xl font-bold text-red-900 mb-6"
+            th:text="${product.name}">
+            Nama Produk
+        </h1>
+
+        <!-- Card Detail -->
+        <div class="bg-white shadow-2xl rounded-2xl p-8 border-t-8 border-red-900 max-w-xl">
+
+            <table class="w-full text-left border-collapse">
+                <tbody class="space-y-4">
+
+                <tr class="border-b">
+                    <th class="py-3 font-semibold text-red-900 w-32">ID</th>
+                    <td th:text="${product.id}" class="py-3 text-gray-700">1</td>
+                </tr>
+
+                <tr class="border-b">
+                    <th class="py-3 font-semibold text-red-900">Nama</th>
+                    <td th:text="${product.name}" class="py-3 text-gray-700">Nama</td>
+                </tr>
+
+                <tr class="border-b">
+                    <th class="py-3 font-semibold text-red-900">Kategori</th>
+                    <td class="py-3">
+                        <a th:href="@{/products/category/{cat}(cat=${product.category})}"
+                           th:text="${product.category}"
+                           class="text-red-800 hover:underline font-medium">
+                            Kategori
+                        </a>
+                    </td>
+                </tr>
+
+                <tr class="border-b">
+                    <th class="py-3 font-semibold text-red-900">Harga</th>
+                    <td th:text="'Rp ' + ${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"
+                        class="py-3 text-gray-700 font-semibold">
+                        Rp 0
+                    </td>
+                </tr>
+
+                <tr>
+                    <th class="py-3 font-semibold text-red-900">Stok</th>
+                    <td class="py-3">
+
+                        <span th:text="${product.stock}" class="text-gray-800 font-medium">0</span>
+
+                        <span th:if="${product.stock < 20}"
+                              class="ml-3 px-3 py-1 text-sm bg-red-600 text-white rounded-full">
+                                Stok Menipis!
+                            </span>
+
+                        <span th:if="${product.stock >= 20}"
+                              class="ml-3 px-3 py-1 text-sm bg-green-600 text-white rounded-full">
+                                Tersedia
+                            </span>
+
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <!-- Produk tidak ditemukan -->
+    <div th:if="${product == null}">
+        <div class="bg-red-100 border-l-4 border-red-900 text-red-900 p-6 rounded-lg shadow-md">
+            <h4 class="text-xl font-bold mb-2">Produk Tidak Ditemukan</h4>
+            <p th:text="${error}">Error message</p>
+        </div>
+    </div>
+
+    <!-- Tombol kembali -->
+    <div class="mt-6">
+        <a th:href="@{/products}"
+           class="inline-block bg-red-900 text-white px-6 py-3 rounded-xl font-semibold shadow-md
+                  hover:bg-red-800 hover:scale-105 transition duration-300">
+            Kembali ke Daftar
+        </a>
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>
